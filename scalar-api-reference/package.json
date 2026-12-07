@@ -1,0 +1,11 @@
+{
+  "name": "repair-cafe-api-reference",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@scalar/api-reference": "1.87.0"
+  }
+}
