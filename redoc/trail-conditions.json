@@ -1,0 +1,84 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Trail Conditions API",
+    "version": "1.0.0",
+    "description": "A sample API for displaying trail conditions on outdoor maps."
+  },
+  "servers": [
+    {
+      "url": "https://trails.example.invalid"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Trails"
+    }
+  ],
+  "paths": {
+    "/v1/trails/{trailId}/conditions": {
+      "get": {
+        "tags": [
+          "Trails"
+        ],
+        "operationId": "getTrailConditions",
+        "summary": "Get current trail conditions",
+        "parameters": [
+          {
+            "name": "trailId",
+            "in": "path",
+            "required": true,
+            "description": "The identifier printed on the trail map.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "cedar-loop"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The latest conditions report.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrailConditions"
+                },
+                "example": {
+                  "trailId": "cedar-loop",
+                  "status": "open",
+                  "note": "The lower boardwalk is wet."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "TrailConditions": {
+        "type": "object",
+        "required": [
+          "trailId",
+          "status"
+        ],
+        "properties": {
+          "trailId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
