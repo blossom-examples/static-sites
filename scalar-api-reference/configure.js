@@ -1,4 +1,4 @@
-Scalar.createApiReference('#app', {
+window.Scalar.createApiReference('#app', {
   url: '/workshop-v1.json',
   servers: [{ url: window.location.origin }],
   telemetry: false,
