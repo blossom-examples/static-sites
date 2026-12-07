@@ -1,0 +1,43 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Repair Cafe API",
+    "version": "1.0.0",
+    "description": "Look up the next repair workshop and see whether check-in is open."
+  },
+  "servers": [{"url": "/"}],
+  "tags": [{"name": "Workshops"}],
+  "paths": {
+    "/api/workshops/{id}.json": {
+      "get": {
+        "tags": ["Workshops"],
+        "summary": "Get a workshop",
+        "operationId": "getWorkshop",
+        "parameters": [{
+          "name": "id", "in": "path", "required": true,
+          "description": "The number printed on the workshop notice.",
+          "schema": {"type": "integer", "minimum": 1}, "example": 104
+        }],
+        "responses": {
+          "200": {
+            "description": "Workshop details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object", "required":["id","name","checkIn"],
+                  "properties": {
+                    "id": {"type":"integer"},
+                    "name": {"type":"string"},
+                    "checkIn": {"type":"string","enum":["open","closed"]}
+                  }
+                },
+                "example": {"id":104,"name":"Saturday repair cafe","checkIn":"open"}
+              }
+            }
+          },
+          "404": {"description":"Workshop not found"}
+        }
+      }
+    }
+  }
+}
