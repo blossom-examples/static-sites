@@ -1,0 +1,7 @@
+192.0.2.11 - - [07/Dec/2026:08:00:01 +0000] "GET / HTTP/1.1" 200 840 "-" "Blossom workshop"
+192.0.2.11 - - [07/Dec/2026:08:00:02 +0000] "GET /pricing HTTP/1.1" 200 640 "-" "Blossom workshop"
+198.51.100.27 - - [07/Dec/2026:08:00:03 +0000] "GET /old-guide HTTP/1.1" 404 94 "-" "Blossom workshop"
+192.0.2.11 - - [07/Dec/2026:08:00:04 +0000] "GET /old-guide HTTP/1.1" 404 94 "-" "Blossom workshop"
+198.51.100.27 - - [07/Dec/2026:08:00:05 +0000] "GET /docs HTTP/1.1" 200 704 "-" "Blossom workshop"
+203.0.113.42 - - [07/Dec/2026:08:00:06 +0000] "GET /deploy/ HTTP/1.1" 200 725 "-" "Blossom workshop"
+203.0.113.42 - - [07/Dec/2026:08:00:07 +0000] "GET /docs HTTP/1.1" 200 704 "-" "Blossom workshop"
